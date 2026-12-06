@@ -1,0 +1,152 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 804px) minmax(280px, 392px);
+  gap: 12px;
+  width: 100%;
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 16px 0;
+  align-items: start;
+}
+
+.collections,
+.sidebar {
+  background-color: var(--color-bg);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.collections {
+  min-width: 0;
+  padding: 16px 12px 24px;
+}
+
+.heading {
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--text-header);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.empty {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--text);
+}
+
+.sidebar {
+  padding: 16px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  margin-bottom: 20px;
+  border: 1px solid #e8e8e8;
+  border-radius: 24px;
+  color: #aaa;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+.filterGroup {
+  margin-bottom: 20px;
+}
+
+.filterGroup h2 {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.specializations,
+.accessFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.specializations button,
+.accessFilters button {
+  padding: 7px 10px;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.specializations button.selected,
+.accessFilters button.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: #f7f1ff;
+}
+
+.showAll {
+  padding: 8px 0 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sidebar {
+    grid-row: 1;
+  }
+}
