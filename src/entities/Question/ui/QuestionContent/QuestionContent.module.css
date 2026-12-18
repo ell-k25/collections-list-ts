@@ -1,0 +1,60 @@
+.section {
+  padding: 20px;
+
+  background: var(--color-bg);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-header);
+}
+
+.answer,
+.detailedAnswer {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-header);
+  white-space: pre-wrap;
+}
+
+.detailedAnswer {
+  max-height: none;
+  overflow: hidden;
+}
+
+.collapsed {
+  max-height: 360px;
+  position: relative;
+}
+
+.expandButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 12px;
+
+  border: none;
+  background: transparent;
+  color: #9747ff;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}

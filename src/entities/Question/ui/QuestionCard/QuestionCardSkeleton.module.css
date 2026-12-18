@@ -1,0 +1,33 @@
+
+.card {
+  position: relative;
+  padding: 20px 20px 20px 40px;
+  background-color: var(--color-bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.arrow {
+  flex-shrink: 0;
+  border-radius: 4px;
+}

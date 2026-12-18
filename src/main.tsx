@@ -1,16 +1,11 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-import { Provider } from 'react-redux';
-import { AppRouter } from '@/app/router/AppRouter';
+import App from "./app/App";
+import "@/app/styles/index.css";
 
-import '@/app/styles/index.css';
-import { store } from './app/providers/store-provider/store';
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Provider store={store}>
-      <AppRouter />
-    </Provider>
+    <App />
   </React.StrictMode>,
 );

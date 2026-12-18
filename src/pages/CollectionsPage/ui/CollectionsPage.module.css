@@ -1,11 +1,22 @@
 .page {
-  display: grid;
-  grid-template-columns: minmax(0, 804px) minmax(280px, 392px);
-  gap: 12px;
+  min-height: 100vh;
   width: 100%;
-  max-width: 1208px;
   margin: 0 auto;
-  padding: 16px 0;
+  padding: 40px 0 130px;
+  box-sizing: border-box;
+  background: #f5f5f5;
+}
+
+.container {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 804px 392px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -18,7 +29,7 @@
 
 .collections {
   min-width: 0;
-  padding: 16px 12px 24px;
+  padding: 20px 20px 0;
 }
 
 .heading {
@@ -117,7 +128,6 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 24px;
   color: var(--text);
   font-size: 13px;
 }
@@ -138,6 +148,14 @@
 .pagination button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+.paginationWrapper {
+  /* margin-top: 40px; */
+  min-height: 108px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 @media (max-width: 900px) {

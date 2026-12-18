@@ -1,0 +1,22 @@
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 14px;
+  background: var(--color-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px;
+}
+
+.button > div {
+  flex-shrink: 0;
+}

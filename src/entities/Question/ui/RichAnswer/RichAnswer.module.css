@@ -1,0 +1,256 @@
+.richAnswer {
+  width: 100%;
+  color: #414141;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.richAnswer :global(p) {
+  margin: 0 0 14px;
+}
+
+.richAnswer :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.richAnswer :global(p:first-child) {
+  margin-top: 0;
+}
+
+.richAnswer :global(h1),
+.richAnswer :global(h2),
+.richAnswer :global(h3),
+.richAnswer :global(h4) {
+  margin: 22px 0 12px;
+  color: #292929;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.richAnswer :global(h1) {
+  font-size: 22px;
+}
+
+.richAnswer :global(h2) {
+  font-size: 19px;
+}
+
+.richAnswer :global(h3) {
+  font-size: 16px;
+}
+
+.richAnswer :global(h4) {
+  font-size: 15px;
+}
+
+.richAnswer :global(strong),
+.richAnswer :global(b) {
+  font-weight: 700;
+  color: #292929;
+}
+
+.richAnswer :global(a) {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.richAnswer :global(a:hover) {
+  text-decoration: underline;
+}
+
+.richAnswer :global(p code),
+.richAnswer :global(li code) {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 2px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: #e9f5ed;
+  color: #329968;
+
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 0.9em;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.richAnswer :global(pre) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  margin: 18px 0 22px;
+  padding: 20px;
+
+  overflow-x: auto;
+
+  border: 1px solid #383b45;
+  border-radius: 12px;
+
+  background: #292d36;
+
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.65;
+
+  scrollbar-width: thin;
+  scrollbar-color: #626675 #292d36;
+}
+
+.richAnswer :global(pre code) {
+  display: block;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: #e5e7eb;
+
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.richAnswer :global(.hljs-comment),
+.richAnswer :global(.hljs-quote) {
+  color: #9299a8;
+  font-style: italic;
+}
+
+.richAnswer :global(.hljs-keyword),
+.richAnswer :global(.hljs-selector-tag),
+.richAnswer :global(.hljs-literal) {
+  color: #c792ea;
+}
+
+.richAnswer :global(.hljs-string),
+.richAnswer :global(.hljs-attr),
+.richAnswer :global(.hljs-attribute) {
+  color: #a5d6a7;
+}
+
+.richAnswer :global(.hljs-title),
+.richAnswer :global(.hljs-function),
+.richAnswer :global(.hljs-built_in) {
+  color: #82aaff;
+}
+
+.richAnswer :global(.hljs-number),
+.richAnswer :global(.hljs-symbol) {
+  color: #f78c6c;
+}
+
+.richAnswer :global(.hljs-name),
+.richAnswer :global(.hljs-tag) {
+  color: #f07178;
+}
+
+.richAnswer :global(.hljs-variable),
+.richAnswer :global(.hljs-template-variable) {
+  color: #ffcb6b;
+}
+
+.richAnswer :global(.hljs-property),
+.richAnswer :global(.hljs-params) {
+  color: #89ddff;
+}
+
+.richAnswer :global(.token.comment),
+.richAnswer :global(.token.prolog) {
+  color: #9299a8;
+  font-style: italic;
+}
+
+.richAnswer :global(.token.keyword),
+.richAnswer :global(.token.selector) {
+  color: #c792ea;
+}
+
+.richAnswer :global(.token.string),
+.richAnswer :global(.token.attr-value),
+.richAnswer :global(.token.attr-name) {
+  color: #a5d6a7;
+}
+
+.richAnswer :global(.token.function),
+.richAnswer :global(.token.class-name) {
+  color: #82aaff;
+}
+
+.richAnswer :global(.token.number),
+.richAnswer :global(.token.boolean) {
+  color: #f78c6c;
+}
+
+.richAnswer :global(.token.tag),
+.richAnswer :global(.token.operator) {
+  color: #f07178;
+}
+
+.richAnswer :global(.token.punctuation) {
+  color: #bfc5d2;
+}
+
+.richAnswer :global(ul),
+.richAnswer :global(ol) {
+  padding-left: 24px;
+  margin: 12px 0 18px;
+}
+
+.richAnswer :global(li) {
+  padding-left: 3px;
+  margin-bottom: 7px;
+}
+
+.richAnswer :global(li::marker) {
+  color: var(--accent);
+}
+
+.richAnswer :global(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+
+.richAnswer :global(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.richAnswer :global(th),
+.richAnswer :global(td) {
+  padding: 10px 12px;
+  border: 1px solid #e8e8e8;
+  text-align: left;
+}
+
+.richAnswer :global(th) {
+  background: #f7f5fb;
+  color: #292929;
+  font-weight: 600;
+}
+
+.richAnswer :global(blockquote) {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: #f7f5fb;
+  color: #666;
+  border-radius: 0 8px 8px 0;
+}

@@ -1,0 +1,43 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-height: 197px;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--color-bg);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.image {
+  flex: 0 0 157px;
+  width: 157px;
+  height: 157px;
+  border-radius: 10px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+}
+
+.tags,
+.info,
+.specializations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}

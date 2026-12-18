@@ -1,0 +1,14 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 233px;
+  height: 28px;
+  margin: 40px auto;
+}
+
+.pagination > div {
+  flex: 0 0 28px;
+  border-radius: 2px;
+}

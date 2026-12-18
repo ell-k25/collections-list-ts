@@ -1,14 +1,14 @@
-import { NavLink, Link } from 'react-router-dom';
-import { navigationItems } from '../config/navigation';
+import { NavLink, Link } from "react-router-dom";
+import { navigationItems } from "../config/navigation";
 
-import logo from '@/shared/assets/images/logo/logoYeahub.png';
-import styles from './Header.module.css';
+import logo from "@/shared/assets/images/logo/logoYeahub.png";
+import styles from "./Header.module.css";
 
 export const Header = () => {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <Link to="/collections" className={styles.logo}>
+        <Link to="/" className={styles.logo}>
           <img src={logo} alt="Yeahub" />
         </Link>
 

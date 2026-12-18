@@ -1,14 +1,14 @@
 export const navigationItems = [
   {
-    title: 'База вопросов',
-    path: '/questions',
+    title: "База вопросов",
+    path: "/questions",
   },
   {
-    title: 'Тренажер',
-    path: '/trainer',
+    title: "Коллекции",
+    path: "/collections",
   },
   {
-    title: 'Материалы',
-    path: '/materials',
+    title: "Тренажер",
+    path: "/trainer",
   },
 ];

@@ -1,0 +1,101 @@
+.sidebarCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.section h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #858585;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: #f3f3f3;
+  color: #303030;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.badge span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tag:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.keywords span {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.empty {
+  color: #999999;
+  font-size: 13px;
+}
+
+.authorName {
+  font-size: 13px;
+  color: var(--text-header);
+}
+.authorName span {
+  color: var(--accent);
+}

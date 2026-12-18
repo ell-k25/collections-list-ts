@@ -1,6 +1,9 @@
 import { baseApi } from "@/shared/api/baseApi";
-
-import type { CollectionsResponse, GetCollectionsParams } from "../model/types";
+import type {
+  Collection,
+  CollectionsResponse,
+  GetCollectionsParams,
+} from "../model/types";
 
 export const collectionApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -61,7 +64,15 @@ export const collectionApi = baseApi.injectEndpoints({
       },
       providesTags: ["Collection"],
     }),
+    getCollectionByIdPublic: builder.query<Collection, number>({
+      query: (id) => ({
+        url: `/collections/${id}/public`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, id) => [{ type: "Collection", id }],
+    }),
   }),
 });
 
-export const { useGetCollectionsPublicQuery } = collectionApi;
+export const { useGetCollectionsPublicQuery, useGetCollectionByIdPublicQuery } =
+  collectionApi;

@@ -1,13 +1,12 @@
-import type { Dispatch, SetStateAction } from "react";
 import { getPagination } from "@/shared/lib/getPagination";
-import paginationArrowLeft from '@/shared/assets/images/icons/paginationArrowLeft.png'
-import paginationArrowRight from '@/shared/assets/images/icons/paginationArrowRight.png'
+import paginationArrowLeft from "@/shared/assets/images/icons/paginationArrowLeft.png";
+import paginationArrowRight from "@/shared/assets/images/icons/paginationArrowRight.png";
 import styles from "./Pagination.module.css";
 
 interface PaginationProps {
   currentPage: number;
   total: number;
-  onClickPage: Dispatch<SetStateAction<number>>;
+  onClickPage: (page: number) => void;
 }
 
 export function Pagination({
@@ -29,7 +28,7 @@ export function Pagination({
       <li>
         <button
           type="button"
-          onClick={() => onClickPage((prev) => prev - 1)}
+          onClick={() => onClickPage(currentPage - 1)}
           disabled={!canClickPrevious}
           aria-label="Предыдущая страница"
         >
@@ -62,7 +61,7 @@ export function Pagination({
       <li>
         <button
           type="button"
-          onClick={() => onClickPage((prev) => prev + 1)}
+          onClick={() => onClickPage(currentPage + 1)}
           disabled={!canClickNext}
           aria-label="Следующая страница"
         >
