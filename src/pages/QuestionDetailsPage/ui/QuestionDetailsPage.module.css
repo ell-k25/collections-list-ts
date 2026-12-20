@@ -1,32 +1,31 @@
 .page {
   min-height: 100vh;
-  width: 100%;
-  padding: 24px 0 130px;
+  width: calc(100% - 60px);
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 40px 0 130px;
   box-sizing: border-box;
   background: #f5f5f5;
 }
 
 .container {
   width: 100%;
-  max-width: 1216px;
+  min-width: 0;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .backButton {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-
   margin-bottom: 24px;
   padding: 4px 0;
-
   border: none;
   background: transparent;
-
   color: var(--accent);
   font-size: 14px;
   cursor: pointer;
-
   transition: opacity 0.2s ease;
 }
 
@@ -34,6 +33,7 @@
   width: 16px;
   height: 16px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .backButton:hover {
@@ -48,59 +48,120 @@
 
 .content {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-}
-
-.questionsColumn {
-  display: flex;
-  flex-direction: column;
+  gap: 20px;
+  width: 100%;
   min-width: 0;
-  gap: 16px;
 }
 
+.questionsColumn,
 .sidebarColumn {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
   gap: 16px;
+  box-sizing: border-box;
 }
 
-/* Планшеты */
-@media (max-width: 900px) {
-  .content {
-    grid-template-columns: minmax(0, 1fr) 250px;
-  }
+.sidebarOverlay {
+  display: none;
 }
 
-/* Мобильные устройства */
-@media (max-width: 700px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .page {
-    padding: 16px 16px 40px;
+    padding: 24px 0 80px;
   }
 
   .content {
-    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 0 80px;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebarColumn {
-    order: 2;
+    position: fixed;
+    top: 80px;
+    right: 0;
+    bottom: auto;
+    z-index: 121;
+
+    width: min(360px, calc(100vw - 20px));
+    max-width: 100vw;
+
+    height: auto;
+    max-height: calc(100dvh - 96px);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: var(--color-bg);
+    border-radius: 16px 0 0 16px;
+    box-shadow: var(--shadow);
+
+    transform: translateX(100%);
+    visibility: hidden;
+
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebarOverlay {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 119;
+
+    width: 100%;
+    border: none;
+    background: rgb(0 0 0 / 35%);
+    cursor: pointer;
   }
 }
 
-/* Узкие экраны */
 @media (max-width: 480px) {
   .page {
-    padding: 12px 12px 32px;
+    width: calc(100% - 20px);
+    padding: 24px 0 60px;
   }
 
   .backButton {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
-  .questionsColumn,
-  .sidebarColumn {
+  .content {
     gap: 12px;
+  }
+
+  .questionsColumn {
+    gap: 12px;
+  }
+
+  .sidebarColumn {
+    top: 68px;
+    max-height: calc(100dvh - 84px);
+    border-radius: 16px 0 0 16px;
+  }
+
+  .sidebarOverlay {
+    inset: 56px 0 0;
   }
 }

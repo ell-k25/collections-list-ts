@@ -30,28 +30,42 @@
 }
 
 .socialInfo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .rightGroup {
-    display: flex;
-    align-items: center;
-    gap: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.copyright,
+.socialText {
+  font-size: 14px;
 }
 
 .socialsList {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.socialsList li,
+.socialsList a,
+.socialsList img {
+  flex-shrink: 0;
 }
 
 .socialsList img {
-    width: 28px;
-    height: 28px;
-    display: block;
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 .socialsList a {
@@ -62,4 +76,58 @@
 
 .socialsList a:hover {
   opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .socialsList img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rightGroup {
+    gap: 8px;
+  }
+
+  .socialInfo {
+    gap: 4px;
+  }
+
+  .socialText {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .text {
+    font-size: 14px;
+  }
+
+  .socialInfo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "copyright socials"
+      "socialText socialText";
+    align-items: center;
+    gap: 12px;
+  }
+
+  .copyright {
+    grid-area: copyright;
+    margin: 0;
+  }
+
+  .rightGroup {
+    display: contents;
+  }
+
+  .socialsList {
+    grid-area: socials;
+  }
+
+  .socialText {
+    grid-area: socialText;
+    margin: 0;
+  }
 }

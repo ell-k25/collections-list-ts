@@ -15,6 +15,7 @@ import { QuestionsSidebar } from "@/widgets/QuestionsSidebar/ui/QuestionsSidebar
 import { PaginationSkeleton } from "@/shared/ui/pagination";
 import { QuestionsSidebarSkeleton } from "@/widgets/QuestionsSidebar/ui/QuestionsSidebarSkeleton";
 
+import { useOutletContext } from "react-router-dom";
 import styles from "./QuestionsListPage.module.css";
 
 const QUESTIONS_LIMIT = 10;
@@ -42,7 +43,14 @@ const parsePage = (value: string | null): number => {
   return Number.isInteger(page) && page > 0 ? page : 1;
 };
 
+interface MainLayoutContext {
+  isSidebarOpen: boolean;
+  closeSidebar: () => void;
+}
+
 export function QuestionsListPage() {
+  const { isSidebarOpen, closeSidebar } = useOutletContext<MainLayoutContext>();
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const filters = parseFilters(searchParams);
@@ -70,6 +78,7 @@ export function QuestionsListPage() {
     isLoading,
     isFetching,
     isError,
+    refetch,
   } = useGetQuestionsPublicQuery({
     ...activeFilters,
     page,
@@ -80,12 +89,14 @@ export function QuestionsListPage() {
     data: specializations = [],
     isLoading: specializationsLoading,
     isError: specializationsError,
+    refetch: refetchSpecializations,
   } = useGetSpecializationsQuery();
 
   const {
     data: skills = [],
     isLoading: skillsLoading,
     isError: skillsError,
+    refetch: refetchSkills,
   } = useGetSkillsQuery();
 
   const questions = questionsData?.data ?? [];
@@ -158,26 +169,60 @@ export function QuestionsListPage() {
         <section className={styles.questionsColumn}>
           <h1 className={styles.pageTitle}>База вопросов</h1>
 
-          {isLoading || isFetching ? (
+          {isLoading || (isFetching && !questionsData && !isError) ? (
             <QuestionsListSkeleton />
           ) : isError ? (
-            <p>Не удалось загрузить вопросы. Попробуйте обновить страницу.</p>
-          ) : total === 0 ? (
             <div className={styles.emptyState}>
               <div className={styles.emptyStateContent}>
-                <h3>К сожалению, по запросу ничего не найдено.</h3>
-                <p>
-                  Попробуйте изменить запрос или воспользуйтесь нашими
-                  категориями.
-                </p>
-
+                <h3>Не удалось загрузить вопросы.</h3>
+                <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
                 <button
                   type="button"
                   className={styles.resetButton}
-                  onClick={handleResetFilters}
+                  onClick={() => refetch()}
+                  disabled={isFetching}
                 >
-                  Сбросить фильтр
+                  Повторить
                 </button>
+              </div>
+            </div>
+          ) : questions.length === 0 ? (
+            <div className={styles.emptyState}>
+              <div className={styles.emptyStateContent}>
+                {total === 0 ? (
+                  <>
+                    <h3>К сожалению, по запросу ничего не найдено.</h3>
+                    <p>
+                      Попробуйте изменить запрос или воспользуйтесь нашими
+                      категориями.
+                    </p>
+                    <button
+                      type="button"
+                      className={styles.resetButton}
+                      onClick={handleResetFilters}
+                    >
+                      Сбросить фильтр
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <h3>На этой странице вопросов нет.</h3>
+                    <p>Попробуйте вернуться на первую страницу.</p>
+                    <button
+                      type="button"
+                      className={styles.resetButton}
+                      onClick={() => {
+                        setSearchParams((currentParams) => {
+                          const params = new URLSearchParams(currentParams);
+                          params.delete("page");
+                          return params;
+                        });
+                      }}
+                    >
+                      На первую страницу
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           ) : (
@@ -217,11 +262,38 @@ export function QuestionsListPage() {
           )}
         </section>
 
-        <aside className={styles.sidebarColumn}>
+        {isSidebarOpen && (
+          <button
+            type="button"
+            className={styles.sidebarOverlay}
+            aria-label="Закрыть фильтры"
+            onClick={closeSidebar}
+          />
+        )}
+
+        <aside
+          className={`${styles.sidebarColumn} ${
+            isSidebarOpen ? styles.sidebarOpen : ""
+          }`}
+        >
           {filtersLoading ? (
             <QuestionsSidebarSkeleton />
           ) : filtersError ? (
-            <p>Не удалось загрузить фильтры.</p>
+            <div>
+              <p>Не удалось загрузить фильтры.</p>
+
+              {specializationsError && (
+                <button type="button" onClick={() => refetchSpecializations()}>
+                  Повторить загрузку специализаций
+                </button>
+              )}
+
+              {skillsError && (
+                <button type="button" onClick={() => refetchSkills()}>
+                  Повторить загрузку навыков
+                </button>
+              )}
+            </div>
           ) : (
             <QuestionsSidebar
               specializations={specializations}

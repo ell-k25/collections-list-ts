@@ -2,6 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+    width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 20px;
   background: #ffffff;
   border-radius: 16px;
@@ -11,6 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 
@@ -87,6 +91,18 @@
   font-size: 13px;
 }
 
+.badges,
+.tags,
+.keywords {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tag,
+.keywords span {
+  overflow-wrap: anywhere;
+}
+
 .empty {
   color: #999999;
   font-size: 13px;
@@ -95,7 +111,29 @@
 .authorName {
   font-size: 13px;
   color: var(--text-header);
+  overflow-wrap: anywhere;
 }
 .authorName span {
   color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .sidebarCard {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .badges {
+    gap: 8px;
+  }
+
+  .badge {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .tag {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
 }

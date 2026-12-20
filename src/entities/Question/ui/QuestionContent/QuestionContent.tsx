@@ -12,6 +12,7 @@ interface QuestionContentProps {
 export function QuestionContent({ question }: QuestionContentProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
+
   return (
     <>
       <section className={styles.section}>

@@ -57,3 +57,34 @@
   font-size: 16px;
   color: var(--text-header);
 }
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    min-height: 0;
+  }
+
+  .image {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .info {
+    width: 100%;
+  }
+
+  .info h1 {
+    font-size: 20px;
+  }
+
+  .info p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

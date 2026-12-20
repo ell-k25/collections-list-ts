@@ -21,7 +21,7 @@ export function Footer() {
           <p className={styles.copyright}>© 2026 YeaHub</p>
 
           <div className={styles.rightGroup}>
-            <p>Ищите нас и в других соцсетях @yeahub_it</p>
+            <p className={styles.socialText}>Ищите нас и в других соцсетях @yeahub_it</p>
 
             <ul className={styles.socialsList}>
               {socialLinks.map((social) => (

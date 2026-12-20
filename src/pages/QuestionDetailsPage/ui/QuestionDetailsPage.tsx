@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 
 import {
   useGetQuestionByIdPublicQuery,
@@ -22,7 +23,14 @@ import styles from "./QuestionDetailsPage.module.css";
 import caretLeft from "@/shared/assets/images/icons/caretLeft.png";
 import { Skeleton } from "@/shared/ui/Skeleton";
 
+interface MainLayoutContext {
+  isSidebarOpen: boolean;
+  closeSidebar: () => void;
+}
+
 export function QuestionDetailsPage() {
+  const { isSidebarOpen, closeSidebar } = useOutletContext<MainLayoutContext>();
+
   const { questionId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -39,6 +47,7 @@ export function QuestionDetailsPage() {
     isLoading,
     isFetching,
     isError,
+    refetch,
   } = useGetQuestionByIdPublicQuery(id, { skip });
 
   const [getQuestions, { isFetching: isFetchingPage }] =
@@ -183,7 +192,20 @@ export function QuestionDetailsPage() {
               <QuestionContentSkeleton />
             </section>
 
-            <aside className={styles.sidebarColumn}>
+            {isSidebarOpen && (
+              <button
+                type="button"
+                className={styles.sidebarOverlay}
+                aria-label="Закрыть боковую панель"
+                onClick={closeSidebar}
+              />
+            )}
+
+            <aside
+              className={`${styles.sidebarColumn} ${
+                isSidebarOpen ? styles.sidebarOpen : ""
+              }`}
+            >
               <QuestionDetailsSidebarSkeleton />
             </aside>
           </div>
@@ -193,7 +215,24 @@ export function QuestionDetailsPage() {
   }
 
   if (isError || !question) {
-    return <p>Не удалось загрузить вопрос.</p>;
+    return (
+      <main className={styles.page}>
+        <div className={styles.container}>
+          <p>
+            Не удалось загрузить вопрос. Возможно, он не существует или временно
+            недоступен.
+          </p>
+
+          <button type="button" onClick={() => refetch()} disabled={isFetching}>
+            Повторить загрузку
+          </button>
+
+          <button type="button" onClick={handleBack}>
+            Вернуться назад
+          </button>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -227,7 +266,20 @@ export function QuestionDetailsPage() {
             <QuestionContent question={question} />
           </section>
 
-          <aside className={styles.sidebarColumn}>
+          {isSidebarOpen && (
+            <button
+              type="button"
+              className={styles.sidebarOverlay}
+              aria-label="Закрыть боковую панель"
+              onClick={closeSidebar}
+            />
+          )}
+
+          <aside
+            className={`${styles.sidebarColumn} ${
+              isSidebarOpen ? styles.sidebarOpen : ""
+            }`}
+          >
             <QuestionDetailsSidebar question={question} />
           </aside>
         </div>
