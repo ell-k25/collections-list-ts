@@ -1,11 +1,10 @@
-
 import { Skeleton } from '@/shared/ui/Skeleton';
 import styles from './QuestionDetailsSidebarSkeleton.module.css';
 
 export function QuestionDetailsSidebarSkeleton() {
   return (
     <aside className={styles.sidebarCard} aria-hidden="true">
-      {/* Уровень */}
+
       <div className={styles.section}>
         <Skeleton width={65} height={16} />
 
@@ -22,7 +21,6 @@ export function QuestionDetailsSidebarSkeleton() {
         </div>
       </div>
 
-      {/* Навыки */}
       <div className={styles.section}>
         <Skeleton width={65} height={16} />
 
@@ -34,7 +32,6 @@ export function QuestionDetailsSidebarSkeleton() {
         </div>
       </div>
 
-      {/* Ключевые слова */}
       <div className={styles.section}>
         <Skeleton width={120} height={16} />
 
@@ -45,7 +42,6 @@ export function QuestionDetailsSidebarSkeleton() {
         </div>
       </div>
 
-      {/* Автор */}
       <Skeleton width={140} height={15} />
     </aside>
   );
