@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import type { SetStateAction } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { useGetQuestionsPublicQuery } from "@/entities/Question/api/questionApi";
-import { useGetSpecializationsQuery } from "@/entities/Specialization/api/specializationApi";
-import { useGetSkillsQuery } from "@/entities/Skills/api/skillsApi";
+import { useGetQuestionsPublicQuery } from "@/entities/Question";
+import { useGetSpecializationsQuery } from "@/entities/Specialization";
+import { useGetSkillsQuery } from "@/entities/Skills";
 
 import type { QuestionFilters } from "@/entities/Question/model/types";
 
@@ -17,6 +17,7 @@ import { QuestionsSidebarSkeleton } from "@/widgets/QuestionsSidebar/ui/Question
 
 import { useOutletContext } from "react-router-dom";
 import styles from "./QuestionsListPage.module.css";
+
 
 const QUESTIONS_LIMIT = 10;
 
@@ -283,13 +284,13 @@ export function QuestionsListPage() {
               <p>Не удалось загрузить фильтры.</p>
 
               {specializationsError && (
-                <button type="button" onClick={() => refetchSpecializations()}>
+                <button className={styles.errorButton} type="button" onClick={() => refetchSpecializations()}>
                   Повторить загрузку специализаций
                 </button>
               )}
 
               {skillsError && (
-                <button type="button" onClick={() => refetchSkills()}>
+                <button  className={styles.errorButton} type="button" onClick={() => refetchSkills()}>
                   Повторить загрузку навыков
                 </button>
               )}

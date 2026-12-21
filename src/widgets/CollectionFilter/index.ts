@@ -1,1 +1,1 @@
-export { CollectionFilters } from './ui/CollectionsFiltersSidebar';
+export { CollectionsFiltersSidebar } from "./ui/CollectionsFiltersSidebar";

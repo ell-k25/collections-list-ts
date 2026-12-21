@@ -1,10 +1,14 @@
-
 import { baseApi } from "@/shared/api/baseApi";
 import type {
   GetQuestionsParams,
   Question,
   QuestionsResponse,
 } from "../model/types";
+// import type {
+//   GetQuestionsParams,
+//   Question,
+//   QuestionsResponse,
+// } from "../model/types";
 
 const buildQuestionsParams = ({
   page = 1,
@@ -46,8 +50,8 @@ const buildQuestionsParams = ({
   keywords: keywords?.length ? keywords.join(",") : undefined,
 
   specializationId: specializationId?.length
-  ? specializationId.join(",")
-  : undefined,
+    ? specializationId.join(",")
+    : undefined,
   specializationSlug: specializationSlug || undefined,
 
   createdAtFrom: createdAtFrom || undefined,

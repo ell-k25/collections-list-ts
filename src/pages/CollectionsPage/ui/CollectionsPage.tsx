@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { CollectionCard } from "@/entities/Collection";
-import { useGetCollectionsPublicQuery } from "@/entities/Collection/api/collectionApi";
-import { useGetSpecializationsQuery } from "@/entities/Specialization/api/specializationApi";
+import { CollectionCard, useGetCollectionsPublicQuery } from "@/entities/Collection";
+import { PaginationSkeleton } from "@/shared/ui/pagination";
+import { useGetSpecializationsQuery } from "@/entities/Specialization";
 
 import { Pagination } from "@/shared/ui/pagination";
 import { CollectionsFiltersSidebar } from "@/widgets/CollectionFilter/ui/CollectionsFiltersSidebar";
@@ -11,7 +11,7 @@ import { CollectionsFiltersSidebar } from "@/widgets/CollectionFilter/ui/Collect
 import styles from "./CollectionsPage.module.css";
 import { CollectionCardSkeleton } from "@/entities/Collection/ui/CollectionCardSkeleton/CollectionCardSkeleton";
 import { SidebarSkeleton } from "@/widgets/CollectionFilter/ui/SidebarSkeleton";
-import { PaginationSkeleton } from "@/shared/ui/pagination";
+
 
 const COLLECTIONS_LIMIT = 6;
 const SEARCH_DEBOUNCE_DELAY = 700;

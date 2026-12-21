@@ -3,8 +3,8 @@ import { useParams } from "react-router-dom";
 import { useGetCollectionByIdPublicQuery } from "@/entities/Collection/api/collectionApi";
 import { CollectionInfo } from "@/entities/Collection/ui/CollectionInfo/CollectionInfo";
 import { CollectionSidebar } from "@/entities/Collection/ui/CollectionSidebar/CollectionSidebar";
+import { useGetQuestionsPublicQuery } from "@/entities/Question";
 
-import { useGetQuestionsPublicQuery } from "@/entities/Question/api/questionApi";
 
 import styles from "./CollectionDetailsPage.module.css";
 import arrowRight from "@/shared/assets/images/icons/arrowRight.png";
@@ -14,6 +14,7 @@ import { QuestionsList } from "@/entities/Question/ui/QuestionsList/QuestionsLis
 import { useState } from "react";
 import { Pagination } from "@/shared/ui/pagination";
 import { Link } from "react-router-dom";
+
 
 export function CollectionDetailsPage() {
   const { collectionId } = useParams();
